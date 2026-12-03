@@ -63,7 +63,7 @@
       transform: scale(1);
       transition: opacity 1.1s ease-in-out;
       will-change: opacity, transform;
-      filter: saturate(1.16) contrast(1.06);
+      filter: saturate(1.16) contrast(1.05);
     }
 
     .lvk-slide.active {
@@ -99,9 +99,9 @@
       z-index: 1;
       pointer-events: none;
       background:
-        radial-gradient(circle at 85% 15%, rgba(236, 72, 153, 0.22), transparent 50%),
-        radial-gradient(circle at 15% 75%, rgba(56, 189, 248, 0.16), transparent 55%),
-        linear-gradient(to bottom, rgba(8, 4, 18, 0.52) 0%, rgba(8, 4, 18, 0.22) 32%, rgba(8, 4, 18, 0.45) 62%, rgba(8, 4, 18, 0.92) 88%, rgba(8, 4, 18, 0.98) 100%);
+        radial-gradient(circle at 85% 15%, rgba(236, 72, 153, 0.14), transparent 50%),
+        radial-gradient(circle at 15% 75%, rgba(56, 189, 248, 0.12), transparent 55%),
+        linear-gradient(to bottom, rgba(8, 4, 18, 0.28) 0%, rgba(8, 4, 18, 0.04) 30%, rgba(8, 4, 18, 0.14) 65%, rgba(8, 4, 18, 0.58) 90%, rgba(8, 4, 18, 0.72) 100%);
     }
 
     .lvk-content {
@@ -120,23 +120,24 @@
       font-weight: 800;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: #fca5a5;
-      background: rgba(220, 38, 38, 0.24);
+      color: #fecaca;
+      background: rgba(220, 38, 38, 0.22);
       border: 1px solid rgba(248, 113, 113, 0.45);
       padding: 5px 13px;
       border-radius: 999px;
       margin-bottom: 14px;
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
     }
 
     .lvk-logo-wrap {
-      width: 108px;
-      height: 108px;
+      width: 104px;
+      height: 104px;
       border-radius: 24px;
       overflow: hidden;
       background: #ffffff;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65), 0 0 26px rgba(220, 38, 38, 0.38);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), 0 0 26px rgba(220, 38, 38, 0.35);
       border: 2px solid rgba(255, 255, 255, 0.9);
       margin-bottom: 14px;
       flex-shrink: 0;
@@ -155,17 +156,17 @@
       letter-spacing: 0.03em;
       color: #ffffff;
       text-align: center;
-      text-shadow: 0 3px 14px rgba(0, 0, 0, 0.9);
+      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.92), 0 1px 4px rgba(0, 0, 0, 0.9);
       margin-bottom: 6px;
     }
 
     .lvk-sub {
       font-size: 13px;
       line-height: 1.45;
-      color: #e2e8f0;
+      color: #f1f5f9;
       text-align: center;
       max-width: 300px;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.92);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95), 0 1px 3px rgba(0, 0, 0, 0.9);
       margin-bottom: 20px;
     }
 
@@ -182,14 +183,14 @@
       gap: 12px;
       width: 100%;
       padding: 12px 15px;
-      border-radius: 15px;
+      border-radius: 16px;
       color: #ffffff;
       text-decoration: none;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
-      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+      backdrop-filter: blur(14px) saturate(145%);
+      -webkit-backdrop-filter: blur(14px) saturate(145%);
+      border: 1px solid rgba(255, 255, 255, 0.30);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.30);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease, background 0.16s ease;
     }
 
     .lvk-btn:active {
@@ -199,8 +200,8 @@
     @media (hover: hover) {
       .lvk-btn:hover {
         transform: translateY(-1px);
-        border-color: rgba(255, 255, 255, 0.42);
-        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+        border-color: rgba(255, 255, 255, 0.52);
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.42);
       }
     }
 
@@ -208,7 +209,8 @@
       width: 36px;
       height: 36px;
       border-radius: 10px;
-      background: rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.24);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -227,6 +229,7 @@
       text-align: left;
       flex: 1;
       min-width: 0;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
     }
 
     .lvk-btn-label {
@@ -237,7 +240,7 @@
 
     .lvk-btn-meta {
       font-size: 11px;
-      color: rgba(255, 255, 255, 0.8);
+      color: rgba(255, 255, 255, 0.88);
       margin-top: 2px;
       white-space: nowrap;
       overflow: hidden;
@@ -245,45 +248,53 @@
     }
 
     .lvk-btn-arrow {
-      opacity: 0.78;
+      opacity: 0.85;
       font-size: 16px;
       font-weight: 700;
       flex-shrink: 0;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
     }
 
     .lvk-btn-tg {
-      background: linear-gradient(135deg, rgba(14, 165, 233, 0.88), rgba(2, 132, 199, 0.88));
+      background: linear-gradient(135deg, rgba(14, 165, 233, 0.32), rgba(2, 132, 199, 0.20));
+      border-color: rgba(56, 189, 248, 0.50);
     }
 
     .lvk-btn-chat {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.88), rgba(14, 165, 233, 0.88));
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.32), rgba(14, 165, 233, 0.20));
+      border-color: rgba(52, 211, 153, 0.50);
     }
 
     .lvk-btn-vk {
-      background: linear-gradient(135deg, rgba(37, 99, 235, 0.88), rgba(29, 78, 216, 0.88));
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.34), rgba(29, 78, 216, 0.20));
+      border-color: rgba(96, 165, 250, 0.50);
     }
 
     .lvk-btn-ig {
-      background: linear-gradient(135deg, rgba(225, 48, 108, 0.88), rgba(131, 58, 180, 0.88));
+      background: linear-gradient(135deg, rgba(225, 48, 108, 0.32), rgba(131, 58, 180, 0.22));
+      border-color: rgba(244, 114, 182, 0.50);
     }
 
     .lvk-btn-yt {
-      background: linear-gradient(135deg, rgba(239, 68, 68, 0.88), rgba(185, 28, 28, 0.88));
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.34), rgba(185, 28, 28, 0.20));
+      border-color: rgba(248, 113, 113, 0.50);
     }
 
     .lvk-dots {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 6px;
       margin-top: 18px;
+      flex-wrap: wrap;
+      max-width: 300px;
     }
 
     .lvk-dot {
       width: 7px;
       height: 7px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.38);
       border: none;
       padding: 0;
       cursor: pointer;
@@ -343,13 +354,13 @@
           <span class="lvk-btn-arrow" aria-hidden="true">→</span>
         </a>
 
-        <a class="lvk-btn lvk-btn-ig" href="https://www.instagram.com/vkurseludi/" target="_blank" rel="noopener">
+        <a class="lvk-btn lvk-btn-ig" href="https://www.instagram.com/ludi_v_kurse.chel/" target="_blank" rel="noopener">
           <span class="lvk-btn-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
           </span>
           <span class="lvk-btn-text">
             <span class="lvk-btn-label">Instagram</span>
-            <span class="lvk-btn-meta">@vkurseludi · Reels и сторис</span>
+            <span class="lvk-btn-meta">@ludi_v_kurse.chel · Reels и сторис</span>
           </span>
           <span class="lvk-btn-arrow" aria-hidden="true">→</span>
         </a>
@@ -377,10 +388,13 @@
         'assets/lvk-2.jpg',
         'assets/lvk-3.jpg',
         'assets/lvk-4.jpg',
-        'assets/lvk-5.jpg'
+        'assets/lvk-5.jpg',
+        'assets/lvk-6.jpg',
+        'assets/lvk-7.jpg',
+        'assets/lvk-8.jpg',
+        'assets/lvk-9.jpg'
       ];
 
-      // Перемешиваем порядок и гарантируем, что стартовое фото не повторяет предыдущее
       var lastIdx = parseInt(localStorage.getItem('lvk_nfc_last_photo') || '-1', 10);
       var currentIdx = Math.floor(Math.random() * photos.length);
       if (photos.length > 1 && currentIdx === lastIdx) {
