@@ -237,7 +237,7 @@
 
     .lvk-btn-meta {
       font-size: 11px;
-      color: rgba(255, 255, 255, 0.8);
+      color: rgba(255, 255, 255, 0.85);
       margin-top: 2px;
       white-space: nowrap;
       overflow: hidden;
@@ -456,7 +456,7 @@
           </span>
           <span class="lvk-btn-text">
             <span class="lvk-btn-label">Telegram-канал</span>
-            <span class="lvk-btn-meta">t.me/ludivk · Новости и анонсы</span>
+            <span class="lvk-btn-meta" id="lvk-sub-tg">t.me/ludivk · 517 подписчиков</span>
           </span>
           <span class="lvk-btn-stat" id="lvk-stat-tg" title="Переходов пользователей">0</span>
           <span class="lvk-btn-arrow" aria-hidden="true">→</span>
@@ -468,7 +468,7 @@
           </span>
           <span class="lvk-btn-text">
             <span class="lvk-btn-label">Чат мероприятий в Telegram</span>
-            <span class="lvk-btn-meta">Общение, сборы и все вопросы</span>
+            <span class="lvk-btn-meta" id="lvk-sub-chat">1 957 участников · Общение и сборы</span>
           </span>
           <span class="lvk-btn-stat" id="lvk-stat-chat" title="Переходов пользователей">0</span>
           <span class="lvk-btn-arrow" aria-hidden="true">→</span>
@@ -480,7 +480,7 @@
           </span>
           <span class="lvk-btn-text">
             <span class="lvk-btn-label">ВКонтакте</span>
-            <span class="lvk-btn-meta">vk.com/vkurseludi · Посты и фотоотчёты</span>
+            <span class="lvk-btn-meta" id="lvk-sub-vk">vk.com/vkurseludi · 7 811 подписчиков</span>
           </span>
           <span class="lvk-btn-stat" id="lvk-stat-vk" title="Переходов пользователей">0</span>
           <span class="lvk-btn-arrow" aria-hidden="true">→</span>
@@ -492,7 +492,7 @@
           </span>
           <span class="lvk-btn-text">
             <span class="lvk-btn-label">Instagram</span>
-            <span class="lvk-btn-meta">@ludi_v_kurse.chel · Reels и сторис</span>
+            <span class="lvk-btn-meta" id="lvk-sub-ig">@ludi_v_kurse.chel · 23,6 тыс. подписчиков</span>
           </span>
           <span class="lvk-btn-stat" id="lvk-stat-ig" title="Переходов пользователей">0</span>
           <span class="lvk-btn-arrow" aria-hidden="true">→</span>
@@ -504,7 +504,7 @@
           </span>
           <span class="lvk-btn-text">
             <span class="lvk-btn-label">YouTube</span>
-            <span class="lvk-btn-meta">@ludivkurse · Видео и выпуски</span>
+            <span class="lvk-btn-meta" id="lvk-sub-yt">@ludivkurse · 385 подписчиков</span>
           </span>
           <span class="lvk-btn-stat" id="lvk-stat-yt" title="Переходов пользователей">0</span>
           <span class="lvk-btn-arrow" aria-hidden="true">→</span>
@@ -662,7 +662,7 @@
         });
       });
 
-      /* ---- Последние новости сообщества из assets/news.json ---- */
+      /* ---- Последние новости сообщества и подписчики из assets/news.json ---- */
       function formatNewsDate(iso) {
         if (!iso) return '';
         var d = new Date(iso);
@@ -673,7 +673,23 @@
       fetch('assets/news.json?t=' + Date.now())
         .then(function(r) { return r.ok ? r.json() : null; })
         .then(function(data) {
-          if (!data || !Array.isArray(data.items) || !data.items.length) return;
+          if (!data) return;
+
+          if (data.subscribers) {
+            var s = data.subscribers;
+            var elTg = document.getElementById('lvk-sub-tg');
+            var elChat = document.getElementById('lvk-sub-chat');
+            var elVk = document.getElementById('lvk-sub-vk');
+            var elIg = document.getElementById('lvk-sub-ig');
+            var elYt = document.getElementById('lvk-sub-yt');
+            if (elTg && s.tg) elTg.textContent = 't.me/ludivk · ' + s.tg + ' подписчиков';
+            if (elChat && s.chat) elChat.textContent = s.chat + ' участников · Общение и сборы';
+            if (elVk && s.vk) elVk.textContent = 'vk.com/vkurseludi · ' + s.vk + ' подписчиков';
+            if (elIg && s.ig) elIg.textContent = '@ludi_v_kurse.chel · ' + s.ig + ' подписчиков';
+            if (elYt && s.yt) elYt.textContent = '@ludivkurse · ' + s.yt + ' подписчиков';
+          }
+
+          if (!Array.isArray(data.items) || !data.items.length) return;
           var section = document.getElementById('lvk-news-section');
           var list = document.getElementById('lvk-news-list');
           if (!section || !list) return;
