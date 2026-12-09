@@ -1,0 +1,76 @@
+name: Обновление новостей ЛВК из Telegram
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-news:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Fetch latest posts from Telegram
+        run: |
+          node -e '
+          const fs = require("fs");
+          const https = require("https");
+          https.get("https://t.me/s/ludivk", (res) => {
+            let html = "";
+            res.on("data", (c) => html += c);
+            res.on("end", () => {
+              const decode = (s) => s
+                .replace(/<br\s*\/?>/gi, "\n")
+                .replace(/<[^>]+>/g, "")
+                .replace(/&quot;/g, "\"")
+                .replace(/&#39;|&apos;/g, "'\''")
+                .replace(/&amp;/g, "&")
+                .replace(/&lt;/g, "<")
+                .replace(/&gt;/g, ">")
+                .replace(/&#(\d+);/g, (_, d) => String.fromCharCode(Number(d)))
+                .replace(/\u2800/g, "")
+                .replace(/[ \t]+/g, " ")
+                .replace(/\n{3,}/g, "\n\n")
+                .trim();
+
+              const parts = html.split("<div class=\"tgme_widget_message_wrap");
+              const items = [];
+              for (let i = 1; i < parts.length; i++) {
+                const b = parts[i];
+                const pm = b.match(/data-post="([^"]+)"/);
+                const dm = b.match(/<time[^>]*datetime="([^"]+)"/);
+                const tm = b.match(/<div class="tgme_widget_message_text[^>]*>([\s\S]*?)<\/div>/);
+                if (!pm || !tm) continue;
+                const text = decode(tm[1]);
+                if (text.length < 12) continue;
+                items.push({
+                  id: pm[1],
+                  url: "https://t.me/" + pm[1],
+                  date: dm ? dm[1] : "",
+                  text: text.length > 220 ? text.slice(0, 220).trim() + "..." : text
+                });
+              }
+              const latest = items.slice(-4).reverse();
+              if (!latest.length) process.exit(0);
+              const out = { updatedAt: new Date().toISOString(), items: latest };
+              fs.writeFileSync("assets/news.json", JSON.stringify(out, null, 2) + "\n", "utf8");
+            });
+          }).on("error", (e) => { console.error(e); process.exit(1); });
+          '
+
+      - name: Commit and push if changed
+        run: |
+          if [ -n "$(git status --porcelain assets/news.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add assets/news.json
+            git commit -m "Автообновление новостей из Telegram (@ludivk)"
+            git push
+          else
+            echo "Новых постов нет"
+          fi
