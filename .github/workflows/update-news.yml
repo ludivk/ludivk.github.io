@@ -1,4 +1,4 @@
-name: Обновление новостей ЛВК из Telegram
+name: Обновление новостей и подписчиков ЛВК
 
 on:
   schedule:
@@ -15,54 +15,87 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Fetch latest posts from Telegram
+      - name: Fetch latest posts and subscribers
         run: |
           node -e '
           const fs = require("fs");
           const https = require("https");
-          https.get("https://t.me/s/ludivk", (res) => {
-            let html = "";
-            res.on("data", (c) => html += c);
-            res.on("end", () => {
-              const decode = (s) => s
-                .replace(/<br\s*\/?>/gi, "\n")
-                .replace(/<[^>]+>/g, "")
-                .replace(/&quot;/g, "\"")
-                .replace(/&#39;|&apos;/g, "'\''")
-                .replace(/&amp;/g, "&")
-                .replace(/&lt;/g, "<")
-                .replace(/&gt;/g, ">")
-                .replace(/&#(\d+);/g, (_, d) => String.fromCharCode(Number(d)))
-                .replace(/\u2800/g, "")
-                .replace(/[ \t]+/g, " ")
-                .replace(/\n{3,}/g, "\n\n")
-                .trim();
 
-              const parts = html.split("<div class=\"tgme_widget_message_wrap");
-              const items = [];
-              for (let i = 1; i < parts.length; i++) {
-                const b = parts[i];
-                const pm = b.match(/data-post="([^"]+)"/);
-                const dm = b.match(/<time[^>]*datetime="([^"]+)"/);
-                const tm = b.match(/<div class="tgme_widget_message_text[^>]*>([\s\S]*?)<\/div>/);
-                const im = b.match(/tgme_widget_message_(?:photo_wrap|video_thumb)[^>]*background-image:url\(['\''"]?([^'\''")]+)/);
-                if (!pm || !tm) continue;
-                const text = decode(tm[1]);
-                if (text.length < 12) continue;
-                items.push({
-                  id: pm[1],
-                  url: "https://t.me/" + pm[1],
-                  date: dm ? dm[1] : "",
-                  image: im ? im[1] : "",
-                  text: text.length > 220 ? text.slice(0, 220).trim() + "..." : text
-                });
-              }
-              const latest = items.slice(-4).reverse();
-              if (!latest.length) process.exit(0);
-              const out = { updatedAt: new Date().toISOString(), items: latest };
-              fs.writeFileSync("assets/news.json", JSON.stringify(out, null, 2) + "\n", "utf8");
+          function getUrl(url, headers = {}) {
+            return new Promise((resolve, reject) => {
+              https.get(url, { headers: Object.assign({ "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36" }, headers) }, (res) => {
+                if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
+                  return getUrl(res.headers.location, headers).then(resolve, reject);
+                }
+                let data = "";
+                res.on("data", (c) => data += c);
+                res.on("end", () => resolve(data));
+              }).on("error", reject);
             });
-          }).on("error", (e) => { console.error(e); process.exit(1); });
+          }
+
+          (async () => {
+            let prev = {};
+            try { prev = JSON.parse(fs.readFileSync("assets/news.json", "utf8")); } catch (_) {}
+            const subs = Object.assign({ tg: "517", chat: "1 957", vk: "7 811", ig: "23,6 тыс.", yt: "385" }, prev.subscribers || {});
+
+            const tgHtml = await getUrl("https://t.me/s/ludivk");
+            const tgM = tgHtml.match(/tgme_channel_info_counter[\s\S]{0,200}counter_value[^>]*>([^<]+)</);
+            if (tgM) subs.tg = tgM[1].trim();
+
+            try {
+              const chatHtml = await getUrl("https://t.me/+0yunx0q1dcFmMDhi");
+              const chatM = chatHtml.match(/tgme_page_extra[^>]*>([\d\s]+)\s+members/i);
+              if (chatM) subs.chat = chatM[1].trim();
+            } catch (_) {}
+
+            try {
+              const vkHtml = await getUrl("https://vk.com/vkurseludi");
+              const vkM = vkHtml.match(/"members_count"\s*:\s*(\d+)/);
+              if (vkM) subs.vk = Number(vkM[1]).toLocaleString("ru-RU").replace(/\u00A0/g, " ");
+            } catch (_) {}
+
+            const decode = (s) => s
+              .replace(/<br\s*\/?>/gi, "\n")
+              .replace(/<[^>]+>/g, "")
+              .replace(/&quot;/g, "\"")
+              .replace(/&#39;|&apos;/g, "'\''")
+              .replace(/&amp;/g, "&")
+              .replace(/&lt;/g, "<")
+              .replace(/&gt;/g, ">")
+              .replace(/&#(\d+);/g, (_, d) => String.fromCharCode(Number(d)))
+              .replace(/\u2800/g, "")
+              .replace(/[ \t]+/g, " ")
+              .replace(/\n{3,}/g, "\n\n")
+              .trim();
+
+            const parts = tgHtml.split("<div class=\"tgme_widget_message_wrap");
+            const items = [];
+            for (let i = 1; i < parts.length; i++) {
+              const b = parts[i];
+              const pm = b.match(/data-post="([^"]+)"/);
+              const dm = b.match(/<time[^>]*datetime="([^"]+)"/);
+              const tm = b.match(/<div class="tgme_widget_message_text[^>]*>([\s\S]*?)<\/div>/);
+              const im = b.match(/tgme_widget_message_(?:photo_wrap|video_thumb)[^>]*background-image:url\(['\''"]?([^'\''")]+)/);
+              if (!pm || !tm) continue;
+              const text = decode(tm[1]);
+              if (text.length < 12) continue;
+              items.push({
+                id: pm[1],
+                url: "https://t.me/" + pm[1],
+                date: dm ? dm[1] : "",
+                image: im ? im[1] : "",
+                text: text.length > 220 ? text.slice(0, 220).trim() + "..." : text
+              });
+            }
+            const latest = items.slice(-4).reverse();
+            const out = {
+              updatedAt: new Date().toISOString(),
+              subscribers: subs,
+              items: latest.length ? latest : (prev.items || [])
+            };
+            fs.writeFileSync("assets/news.json", JSON.stringify(out, null, 2) + "\n", "utf8");
+          })().catch((e) => { console.error(e); process.exit(1); });
           '
 
       - name: Commit and push if changed
@@ -71,8 +104,8 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "github-actions[bot]@users.noreply.github.com"
             git add assets/news.json
-            git commit -m "Автообновление новостей из Telegram (@ludivk)"
+            git commit -m "Автообновление новостей и подписчиков ЛВК"
             git push
           else
-            echo "Новых постов нет"
+            echo "Изменений нет"
           fi
