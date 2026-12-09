@@ -45,6 +45,7 @@ jobs:
                 const pm = b.match(/data-post="([^"]+)"/);
                 const dm = b.match(/<time[^>]*datetime="([^"]+)"/);
                 const tm = b.match(/<div class="tgme_widget_message_text[^>]*>([\s\S]*?)<\/div>/);
+                const im = b.match(/tgme_widget_message_(?:photo_wrap|video_thumb)[^>]*background-image:url\(['\''"]?([^'\''")]+)/);
                 if (!pm || !tm) continue;
                 const text = decode(tm[1]);
                 if (text.length < 12) continue;
@@ -52,6 +53,7 @@ jobs:
                   id: pm[1],
                   url: "https://t.me/" + pm[1],
                   date: dm ? dm[1] : "",
+                  image: im ? im[1] : "",
                   text: text.length > 220 ? text.slice(0, 220).trim() + "..." : text
                 });
               }
