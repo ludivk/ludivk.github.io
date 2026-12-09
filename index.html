@@ -370,16 +370,15 @@
     .lvk-news-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
     }
 
     .lvk-news-card {
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      padding: 12px 14px;
-      border-radius: 14px;
-      background: rgba(15, 23, 42, 0.62);
+      overflow: hidden;
+      border-radius: 15px;
+      background: rgba(15, 23, 42, 0.68);
       border: 1px solid rgba(255, 255, 255, 0.16);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
@@ -397,6 +396,21 @@
       .lvk-news-card:hover {
         border-color: rgba(125, 211, 252, 0.45);
       }
+    }
+
+    .lvk-news-img {
+      width: 100%;
+      height: 175px;
+      object-fit: cover;
+      display: block;
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .lvk-news-body {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 12px 14px;
     }
 
     .lvk-news-text {
@@ -671,6 +685,19 @@
             card.target = '_blank';
             card.rel = 'noopener';
 
+            if (item.image) {
+              var imgEl = document.createElement('img');
+              imgEl.className = 'lvk-news-img';
+              imgEl.src = item.image;
+              imgEl.alt = 'Фото новости';
+              imgEl.loading = 'lazy';
+              imgEl.onerror = function() { this.style.display = 'none'; };
+              card.appendChild(imgEl);
+            }
+
+            var bodyEl = document.createElement('div');
+            bodyEl.className = 'lvk-news-body';
+
             var textEl = document.createElement('div');
             textEl.className = 'lvk-news-text';
             textEl.textContent = item.text || '';
@@ -687,8 +714,9 @@
 
             metaEl.appendChild(dateEl);
             metaEl.appendChild(readEl);
-            card.appendChild(textEl);
-            card.appendChild(metaEl);
+            bodyEl.appendChild(textEl);
+            bodyEl.appendChild(metaEl);
+            card.appendChild(bodyEl);
             list.appendChild(card);
           });
 
