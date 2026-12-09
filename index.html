@@ -112,7 +112,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: max(28px, env(safe-area-inset-top)) 20px max(28px, env(safe-area-inset-bottom));
+      padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
     }
 
     .lvk-badge {
@@ -125,20 +125,20 @@
       border: 1px solid rgba(248, 113, 113, 0.45);
       padding: 5px 13px;
       border-radius: 999px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
     }
 
     .lvk-logo-wrap {
-      width: 108px;
-      height: 108px;
+      width: 102px;
+      height: 102px;
       border-radius: 24px;
       overflow: hidden;
       background: #ffffff;
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65), 0 0 26px rgba(220, 38, 38, 0.38);
       border: 2px solid rgba(255, 255, 255, 0.9);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       flex-shrink: 0;
     }
 
@@ -166,7 +166,7 @@
       text-align: center;
       max-width: 300px;
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.92);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .lvk-links {
@@ -244,6 +244,21 @@
       text-overflow: ellipsis;
     }
 
+    .lvk-btn-stat {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: 11px;
+      font-weight: 700;
+      color: #ffffff;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
     .lvk-btn-arrow {
       opacity: 0.78;
       font-size: 16px;
@@ -276,7 +291,7 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      margin-top: 18px;
+      margin-top: 16px;
       flex-wrap: wrap;
       max-width: 300px;
     }
@@ -296,6 +311,29 @@
       width: 22px;
       background: #ffffff;
     }
+
+    .lvk-visitors-pill {
+      margin-top: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.20);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      font-size: 12px;
+      font-weight: 600;
+      color: #e2e8f0;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .lvk-visitors-pill b {
+      color: #ffffff;
+      font-weight: 800;
+    }
   </style>
 </head>
 <body>
@@ -312,7 +350,7 @@
       <p class="lvk-sub">Главные события, локации и активный движ нашего города. Выбирай удобную площадку:</p>
 
       <nav class="lvk-links" aria-label="Социальные сети Люди в курсе">
-        <a class="lvk-btn lvk-btn-tg" href="https://t.me/ludivk" target="_blank" rel="noopener">
+        <a class="lvk-btn lvk-btn-tg" data-social="tg" href="https://t.me/ludivk" target="_blank" rel="noopener">
           <span class="lvk-btn-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.6c.3-1.2-.9-2.2-2-1.7L2.6 10.1c-1.1.5-1 2.1.2 2.4l4.4 1.4 1.7 5.3c.3 1 1.6 1.2 2.2.4l2.4-2.9 4.6 3.4c.9.7 2.2.2 2.5-.9l3.3-14.6zM9.2 13.4l8.8-5.6-6.9 6.8-.3 3.2-1.4-4.1-.2-.3z"/></svg>
           </span>
@@ -320,10 +358,11 @@
             <span class="lvk-btn-label">Telegram-канал</span>
             <span class="lvk-btn-meta">t.me/ludivk · Новости и анонсы</span>
           </span>
+          <span class="lvk-btn-stat" id="lvk-stat-tg" title="Переходов пользователей">0</span>
           <span class="lvk-btn-arrow" aria-hidden="true">→</span>
         </a>
 
-        <a class="lvk-btn lvk-btn-chat" href="https://t.me/+0yunx0q1dcFmMDhi" target="_blank" rel="noopener">
+        <a class="lvk-btn lvk-btn-chat" data-social="chat" href="https://t.me/+0yunx0q1dcFmMDhi" target="_blank" rel="noopener">
           <span class="lvk-btn-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
           </span>
@@ -331,10 +370,11 @@
             <span class="lvk-btn-label">Чат мероприятий в Telegram</span>
             <span class="lvk-btn-meta">Общение, сборы и все вопросы</span>
           </span>
+          <span class="lvk-btn-stat" id="lvk-stat-chat" title="Переходов пользователей">0</span>
           <span class="lvk-btn-arrow" aria-hidden="true">→</span>
         </a>
 
-        <a class="lvk-btn lvk-btn-vk" href="https://vk.com/vkurseludi" target="_blank" rel="noopener">
+        <a class="lvk-btn lvk-btn-vk" data-social="vk" href="https://vk.com/vkurseludi" target="_blank" rel="noopener">
           <span class="lvk-btn-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.7 17.6c-5.8 0-9.1-4-9.2-10.6h2.9c.1 4.8 2.2 6.9 3.9 7.3V7h2.7v4.2c1.7-.2 3.4-2.1 4-4.2h2.7c-.5 2.6-2.4 4.5-3.8 5.3 1.4.7 3.6 2.3 4.4 5.3h-3c-.6-2-2.2-3.5-4.3-3.7v3.7h-.3z"/></svg>
           </span>
@@ -342,10 +382,11 @@
             <span class="lvk-btn-label">ВКонтакте</span>
             <span class="lvk-btn-meta">vk.com/vkurseludi · Посты и фотоотчёты</span>
           </span>
+          <span class="lvk-btn-stat" id="lvk-stat-vk" title="Переходов пользователей">0</span>
           <span class="lvk-btn-arrow" aria-hidden="true">→</span>
         </a>
 
-        <a class="lvk-btn lvk-btn-ig" href="https://www.instagram.com/ludi_v_kurse.chel/" target="_blank" rel="noopener">
+        <a class="lvk-btn lvk-btn-ig" data-social="ig" href="https://www.instagram.com/ludi_v_kurse.chel/" target="_blank" rel="noopener">
           <span class="lvk-btn-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
           </span>
@@ -353,10 +394,11 @@
             <span class="lvk-btn-label">Instagram</span>
             <span class="lvk-btn-meta">@ludi_v_kurse.chel · Reels и сторис</span>
           </span>
+          <span class="lvk-btn-stat" id="lvk-stat-ig" title="Переходов пользователей">0</span>
           <span class="lvk-btn-arrow" aria-hidden="true">→</span>
         </a>
 
-        <a class="lvk-btn lvk-btn-yt" href="https://youtube.com/@ludivkurse" target="_blank" rel="noopener">
+        <a class="lvk-btn lvk-btn-yt" data-social="yt" href="https://youtube.com/@ludivkurse" target="_blank" rel="noopener">
           <span class="lvk-btn-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 0 0-1.9 1.9C2 8.9 2 12 2 12s0 3.1.4 4.8a2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8zM10 15V9l5.2 3-5.2 3z"/></svg>
           </span>
@@ -364,11 +406,17 @@
             <span class="lvk-btn-label">YouTube</span>
             <span class="lvk-btn-meta">@ludivkurse · Видео и выпуски</span>
           </span>
+          <span class="lvk-btn-stat" id="lvk-stat-yt" title="Переходов пользователей">0</span>
           <span class="lvk-btn-arrow" aria-hidden="true">→</span>
         </a>
       </nav>
 
       <div id="lvk-dots" class="lvk-dots" aria-label="Переключение фотографий"></div>
+
+      <div class="lvk-visitors-pill" title="Уникальных пользователей зашло по ссылке">
+        <span>👥 Зашло человек:</span>
+        <b id="lvk-visits-count">—</b>
+      </div>
     </section>
   </main>
 
@@ -451,6 +499,60 @@
       }
 
       restartTimer();
+
+      /* ---- Счётчики уникальных пользователей и переходов в соцсети ---- */
+      var NS = 'ludivk-chel-nfc';
+      var API = 'https://abacus.jasoncameron.dev';
+
+      function fetchCount(action, key) {
+        return fetch(API + '/' + action + '/' + NS + '/' + key)
+          .then(function(r) { return r.ok ? r.json() : { value: 0 }; })
+          .then(function(d) { return typeof d.value === 'number' ? d.value : 0; })
+          .catch(function() { return 0; });
+      }
+
+      function formatNum(n) {
+        return Number(n || 0).toLocaleString('ru-RU');
+      }
+
+      var visitsEl = document.getElementById('lvk-visits-count');
+      var visitedFlag = false;
+      try { visitedFlag = !!localStorage.getItem('lvk_unique_user_v1'); } catch (e) {}
+
+      fetchCount(visitedFlag ? 'get' : 'hit', 'unique_users').then(function(val) {
+        if (!visitedFlag) {
+          try { localStorage.setItem('lvk_unique_user_v1', '1'); } catch (e) {}
+        }
+        if (visitsEl) visitsEl.textContent = formatNum(val);
+      });
+
+      var socials = ['tg', 'chat', 'vk', 'ig', 'yt'];
+      socials.forEach(function(key) {
+        var el = document.getElementById('lvk-stat-' + key);
+        fetchCount('get', 'click_' + key).then(function(val) {
+          if (el) el.textContent = formatNum(val);
+        });
+      });
+
+      document.querySelectorAll('.lvk-btn[data-social]').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var key = btn.getAttribute('data-social');
+          if (!key) return;
+          var clicked = false;
+          try { clicked = !!localStorage.getItem('lvk_clk_' + key + '_v1'); } catch (e) {}
+          if (clicked) return;
+
+          try { localStorage.setItem('lvk_clk_' + key + '_v1', '1'); } catch (e) {}
+          var el = document.getElementById('lvk-stat-' + key);
+          if (el) {
+            var cur = parseInt(String(el.textContent).replace(/\s+/g, ''), 10) || 0;
+            el.textContent = formatNum(cur + 1);
+          }
+          try {
+            fetch(API + '/hit/' + NS + '/click_' + key, { keepalive: true });
+          } catch (e) {}
+        });
+      });
     })();
   </script>
 </body>
