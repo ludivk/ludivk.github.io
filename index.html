@@ -41,9 +41,9 @@
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      justify-content: flex-start;
       align-items: center;
-      overflow: hidden;
+      overflow-x: hidden;
       background: #080412;
     }
 
@@ -112,7 +112,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+      padding: max(26px, env(safe-area-inset-top)) 20px max(34px, env(safe-area-inset-bottom));
     }
 
     .lvk-badge {
@@ -334,6 +334,92 @@
       color: #ffffff;
       font-weight: 800;
     }
+
+    /* ---- Блок последних новостей сообщества ---- */
+    .lvk-news-section {
+      width: 100%;
+      margin-top: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .lvk-news-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2px;
+    }
+
+    .lvk-news-title {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #f8fafc;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+    }
+
+    .lvk-news-all {
+      font-size: 12px;
+      font-weight: 600;
+      color: #7dd3fc;
+      text-decoration: none;
+    }
+
+    .lvk-news-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .lvk-news-card {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: #f1f5f9;
+      text-decoration: none;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+
+    .lvk-news-card:active {
+      transform: scale(0.985);
+    }
+
+    @media (hover: hover) {
+      .lvk-news-card:hover {
+        border-color: rgba(125, 211, 252, 0.45);
+      }
+    }
+
+    .lvk-news-text {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: #f1f5f9;
+      white-space: pre-line;
+      word-break: break-word;
+    }
+
+    .lvk-news-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #94a3b8;
+      font-weight: 600;
+    }
+
+    .lvk-news-read {
+      color: #7dd3fc;
+      font-weight: 700;
+    }
   </style>
 </head>
 <body>
@@ -417,6 +503,14 @@
         <span>👥 Зашло человек:</span>
         <b id="lvk-visits-count">—</b>
       </div>
+
+      <section id="lvk-news-section" class="lvk-news-section" style="display: none;">
+        <div class="lvk-news-head">
+          <span class="lvk-news-title">📰 Последние новости</span>
+          <a class="lvk-news-all" href="https://t.me/ludivk" target="_blank" rel="noopener">Все посты →</a>
+        </div>
+        <div id="lvk-news-list" class="lvk-news-list"></div>
+      </section>
     </section>
   </main>
 
@@ -553,6 +647,54 @@
           } catch (e) {}
         });
       });
+
+      /* ---- Последние новости сообщества из assets/news.json ---- */
+      function formatNewsDate(iso) {
+        if (!iso) return '';
+        var d = new Date(iso);
+        if (isNaN(d.getTime())) return '';
+        return d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'short' });
+      }
+
+      fetch('assets/news.json?t=' + Date.now())
+        .then(function(r) { return r.ok ? r.json() : null; })
+        .then(function(data) {
+          if (!data || !Array.isArray(data.items) || !data.items.length) return;
+          var section = document.getElementById('lvk-news-section');
+          var list = document.getElementById('lvk-news-list');
+          if (!section || !list) return;
+
+          data.items.forEach(function(item) {
+            var card = document.createElement('a');
+            card.className = 'lvk-news-card';
+            card.href = item.url || 'https://t.me/ludivk';
+            card.target = '_blank';
+            card.rel = 'noopener';
+
+            var textEl = document.createElement('div');
+            textEl.className = 'lvk-news-text';
+            textEl.textContent = item.text || '';
+
+            var metaEl = document.createElement('div');
+            metaEl.className = 'lvk-news-meta';
+
+            var dateEl = document.createElement('span');
+            dateEl.textContent = formatNewsDate(item.date);
+
+            var readEl = document.createElement('span');
+            readEl.className = 'lvk-news-read';
+            readEl.textContent = 'Читать в Telegram →';
+
+            metaEl.appendChild(dateEl);
+            metaEl.appendChild(readEl);
+            card.appendChild(textEl);
+            card.appendChild(metaEl);
+            list.appendChild(card);
+          });
+
+          section.style.display = 'flex';
+        })
+        .catch(function() {});
     })();
   </script>
 </body>
