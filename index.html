@@ -8,9 +8,15 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>Люди в курсе | Челябинск</title>
   <meta name="description" content="Главные события, локации и активный движ Челябинска. Все соцсети и чат мероприятий сообщества «Люди в курсе».">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ludivk.github.io/">
   <meta property="og:title" content="Люди в курсе | Челябинск">
-  <meta property="og:description" content="Главные события, локации и активный движ нашего города">
-  <meta property="og:image" content="assets/lvk-logo.jpg">
+  <meta property="og:description" content="Главные события, локации и активный движ нашего города. Все соцсети, чат мероприятий и свежие новости.">
+  <meta property="og:image" content="https://ludivk.github.io/assets/lvk-logo.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Люди в курсе | Челябинск">
+  <meta name="twitter:description" content="Главные события, локации и активный движ нашего города">
+  <meta name="twitter:image" content="https://ludivk.github.io/assets/lvk-logo.jpg">
   <link rel="icon" type="image/jpeg" href="assets/lvk-logo.jpg">
   <link rel="apple-touch-icon" href="assets/lvk-logo.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -113,7 +119,59 @@
       flex-direction: column;
       align-items: center;
       padding: max(26px, env(safe-area-inset-top)) 20px max(34px, env(safe-area-inset-bottom));
+      transition: opacity 0.35s ease, transform 0.35s ease;
     }
+
+    body.photo-only .lvk-content {
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.98);
+    }
+
+    /* Кнопка «Чистое фото» в правом верхнем углу */
+    .lvk-eye-btn {
+      position: fixed;
+      top: max(14px, env(safe-area-inset-top));
+      right: 14px;
+      z-index: 20;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #f8fafc;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    .lvk-eye-btn:active { transform: scale(0.95); }
+    .lvk-eye-btn svg { width: 16px; height: 16px; display: block; }
+
+    /* Каскадное появление элементов */
+    @keyframes lvkFadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .lvk-anim {
+      opacity: 0;
+      animation: lvkFadeUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .lvk-d1 { animation-delay: 0.04s; }
+    .lvk-d2 { animation-delay: 0.09s; }
+    .lvk-d3 { animation-delay: 0.14s; }
+    .lvk-d4 { animation-delay: 0.19s; }
+    .lvk-d5 { animation-delay: 0.24s; }
+    .lvk-d6 { animation-delay: 0.29s; }
+    .lvk-d7 { animation-delay: 0.34s; }
+    .lvk-d8 { animation-delay: 0.39s; }
+    .lvk-d9 { animation-delay: 0.44s; }
 
     .lvk-badge {
       font-size: 10px;
@@ -271,7 +329,43 @@
     }
 
     .lvk-btn-chat {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.88), rgba(14, 165, 233, 0.88));
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.90), rgba(14, 165, 233, 0.90));
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Shimmer-блик на главной кнопке чата */
+    .lvk-btn-chat::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 75%;
+      height: 100%;
+      background: linear-gradient(105deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.28) 50%, rgba(255,255,255,0) 100%);
+      animation: lvkShimmer 4.2s infinite ease-in-out;
+      pointer-events: none;
+    }
+    @keyframes lvkShimmer {
+      0%, 55% { left: -120%; }
+      85%, 100% { left: 140%; }
+    }
+
+    .lvk-live-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.75);
+      animation: lvkLiveDot 1.8s infinite;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+    @keyframes lvkLiveDot {
+      0%   { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.75); }
+      70%  { box-shadow: 0 0 0 7px rgba(74, 222, 128, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
     }
 
     .lvk-btn-vk {
@@ -434,6 +528,141 @@
       color: #7dd3fc;
       font-weight: 700;
     }
+
+    /* Панель быстрых NFC-действий: Поделиться / QR / В контакты */
+    .lvk-actions-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      width: 100%;
+      margin-top: 14px;
+    }
+    .lvk-action-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 8px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #f8fafc;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .lvk-action-chip:active { transform: scale(0.96); }
+    .lvk-action-chip svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+    /* Кнопка «Предложить новость / Сотрудничество» */
+    .lvk-collab-btn {
+      margin-top: 10px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 13px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #fde68a;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .lvk-collab-btn:active { transform: scale(0.98); }
+
+    /* Модальное окно QR-кода и сотрудничества */
+    .lvk-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(5, 3, 14, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .lvk-modal-backdrop.open { display: flex; }
+    .lvk-modal-card {
+      width: 100%;
+      max-width: 320px;
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 22px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.65);
+      animation: lvkFadeUp 0.25s ease forwards;
+    }
+    .lvk-modal-title {
+      font-family: 'Russo One', 'Inter', sans-serif;
+      font-size: 17px;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+    .lvk-modal-sub {
+      font-size: 12px;
+      color: #cbd5e1;
+      line-height: 1.4;
+      margin-bottom: 14px;
+    }
+    .lvk-qr-box {
+      background: #ffffff;
+      padding: 12px;
+      border-radius: 16px;
+      display: inline-block;
+      margin-bottom: 12px;
+    }
+    .lvk-qr-box img {
+      width: 196px;
+      height: 196px;
+      display: block;
+    }
+    .lvk-modal-close {
+      width: 100%;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    .lvk-toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 60;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.94);
+      color: #ffffff;
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .lvk-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
   </style>
 </head>
 <body>
@@ -441,16 +670,21 @@
     <div id="lvk-slides" class="lvk-slides" aria-hidden="true"></div>
     <div class="lvk-color-grade" aria-hidden="true"></div>
 
+    <button id="lvk-eye-btn" class="lvk-eye-btn" type="button" aria-label="Показать только фото">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+      <span id="lvk-eye-label">Фото</span>
+    </button>
+
     <section class="lvk-content">
-      <div class="lvk-badge">Челябинск · Сообщество</div>
-      <div class="lvk-logo-wrap">
+      <div class="lvk-badge lvk-anim lvk-d1">Челябинск · Сообщество</div>
+      <div class="lvk-logo-wrap lvk-anim lvk-d2">
         <img src="assets/lvk-logo.jpg" alt="Люди в курсе">
       </div>
-      <h1 class="lvk-title">Люди в курсе | Челябинск</h1>
-      <p class="lvk-sub">Главные события, локации и активный движ нашего города. Выбирай удобную площадку:</p>
+      <h1 class="lvk-title lvk-anim lvk-d3">Люди в курсе | Челябинск</h1>
+      <p class="lvk-sub lvk-anim lvk-d3" id="lvk-sub-slogan">Главные события, локации и активный движ нашего города. Выбирай удобную площадку:</p>
 
       <nav class="lvk-links" aria-label="Социальные сети Люди в курсе">
-        <a class="lvk-btn lvk-btn-tg" data-social="tg" href="https://t.me/ludivk" target="_blank" rel="noopener">
+        <a class="lvk-btn lvk-btn-tg lvk-anim lvk-d4" data-social="tg" href="https://t.me/ludivk" target="_blank" rel="noopener">
           <span class="lvk-btn-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.6c.3-1.2-.9-2.2-2-1.7L2.6 10.1c-1.1.5-1 2.1.2 2.4l4.4 1.4 1.7 5.3c.3 1 1.6 1.2 2.2.4l2.4-2.9 4.6 3.4c.9.7 2.2.2 2.5-.9l3.3-14.6zM9.2 13.4l8.8-5.6-6.9 6.8-.3 3.2-1.4-4.1-.2-.3z"/></svg>
           </span>
@@ -462,19 +696,19 @@
           <span class="lvk-btn-arrow" aria-hidden="true">→</span>
         </a>
 
-        <a class="lvk-btn lvk-btn-chat" data-social="chat" href="https://t.me/+0yunx0q1dcFmMDhi" target="_blank" rel="noopener">
+        <a class="lvk-btn lvk-btn-chat lvk-anim lvk-d5" data-social="chat" href="https://t.me/+0yunx0q1dcFmMDhi" target="_blank" rel="noopener">
           <span class="lvk-btn-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
           </span>
           <span class="lvk-btn-text">
-            <span class="lvk-btn-label">Чат мероприятий в Telegram</span>
+            <span class="lvk-btn-label"><span class="lvk-live-dot" aria-hidden="true"></span>Чат мероприятий в Telegram</span>
             <span class="lvk-btn-meta" id="lvk-sub-chat">1 957 участников · Общение и сборы</span>
           </span>
           <span class="lvk-btn-stat" id="lvk-stat-chat" title="Переходов пользователей">0</span>
           <span class="lvk-btn-arrow" aria-hidden="true">→</span>
         </a>
 
-        <a class="lvk-btn lvk-btn-vk" data-social="vk" href="https://vk.com/vkurseludi" target="_blank" rel="noopener">
+        <a class="lvk-btn lvk-btn-vk lvk-anim lvk-d6" data-social="vk" href="https://vk.com/vkurseludi" target="_blank" rel="noopener">
           <span class="lvk-btn-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.7 17.6c-5.8 0-9.1-4-9.2-10.6h2.9c.1 4.8 2.2 6.9 3.9 7.3V7h2.7v4.2c1.7-.2 3.4-2.1 4-4.2h2.7c-.5 2.6-2.4 4.5-3.8 5.3 1.4.7 3.6 2.3 4.4 5.3h-3c-.6-2-2.2-3.5-4.3-3.7v3.7h-.3z"/></svg>
           </span>
@@ -486,7 +720,7 @@
           <span class="lvk-btn-arrow" aria-hidden="true">→</span>
         </a>
 
-        <a class="lvk-btn lvk-btn-ig" data-social="ig" href="https://www.instagram.com/ludi_v_kurse.chel/" target="_blank" rel="noopener">
+        <a class="lvk-btn lvk-btn-ig lvk-anim lvk-d7" data-social="ig" href="https://www.instagram.com/ludi_v_kurse.chel/" target="_blank" rel="noopener">
           <span class="lvk-btn-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
           </span>
@@ -498,7 +732,7 @@
           <span class="lvk-btn-arrow" aria-hidden="true">→</span>
         </a>
 
-        <a class="lvk-btn lvk-btn-yt" data-social="yt" href="https://youtube.com/@ludivkurse" target="_blank" rel="noopener">
+        <a class="lvk-btn lvk-btn-yt lvk-anim lvk-d8" data-social="yt" href="https://youtube.com/@ludivkurse" target="_blank" rel="noopener">
           <span class="lvk-btn-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5a2.7 2.7 0 0 0-1.9 1.9C2 8.9 2 12 2 12s0 3.1.4 4.8a2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9c.4-1.7.4-4.8.4-4.8s0-3.1-.4-4.8zM10 15V9l5.2 3-5.2 3z"/></svg>
           </span>
@@ -511,9 +745,28 @@
         </a>
       </nav>
 
-      <div id="lvk-dots" class="lvk-dots" aria-label="Переключение фотографий"></div>
+      <div id="lvk-dots" class="lvk-dots lvk-anim lvk-d9" aria-label="Переключение фотографий"></div>
 
-      <div class="lvk-visitors-pill" title="Уникальных пользователей зашло по ссылке">
+      <div class="lvk-actions-row lvk-anim lvk-d9">
+        <button type="button" id="lvk-share-btn" class="lvk-action-chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+          <span>Поделиться</span>
+        </button>
+        <button type="button" id="lvk-qr-btn" class="lvk-action-chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></svg>
+          <span>QR-код</span>
+        </button>
+        <button type="button" id="lvk-vcf-btn" class="lvk-action-chip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+          <span>В контакты</span>
+        </button>
+      </div>
+
+      <button type="button" id="lvk-collab-btn" class="lvk-collab-btn lvk-anim lvk-d9">
+        <span>💡 Предложить новость или сотрудничество</span>
+      </button>
+
+      <div class="lvk-visitors-pill lvk-anim lvk-d9" title="Уникальных пользователей зашло по ссылке">
         <span>👥 Зашло человек:</span>
         <b id="lvk-visits-count">—</b>
       </div>
@@ -528,16 +781,90 @@
     </section>
   </main>
 
+  <!-- Модальное окно QR-кода -->
+  <div id="lvk-qr-modal" class="lvk-modal-backdrop" role="dialog" aria-modal="true" aria-label="QR-код визитки">
+    <div class="lvk-modal-card">
+      <div class="lvk-modal-title">QR-код визитки</div>
+      <p class="lvk-modal-sub">Покажите экран другу, чтобы он сразу открыл все соцсети и чат «Люди в курсе»</p>
+      <div class="lvk-qr-box">
+        <img src="assets/qr-ludivk.svg" alt="QR-код ludivk.github.io">
+      </div>
+      <div style="font-size:12px; font-weight:700; color:#7dd3fc;">ludivk.github.io</div>
+      <button type="button" class="lvk-modal-close" data-close-modal="lvk-qr-modal">Закрыть</button>
+    </div>
+  </div>
+
+  <!-- Модальное окно сотрудничества / предложки -->
+  <div id="lvk-collab-modal" class="lvk-modal-backdrop" role="dialog" aria-modal="true" aria-label="Сотрудничество и новости">
+    <div class="lvk-modal-card">
+      <div class="lvk-modal-title">Связь с редакцией</div>
+      <p class="lvk-modal-sub">Есть крутая новость, локация в Челябинске или идея коллаборации? Напишите нам:</p>
+      <div class="lvk-links" style="gap:8px;">
+        <a class="lvk-btn lvk-btn-tg" href="https://t.me/+0yunx0q1dcFmMDhi" target="_blank" rel="noopener">
+          <span class="lvk-btn-text">
+            <span class="lvk-btn-label">Написать в чат мероприятий</span>
+            <span class="lvk-btn-meta">Быстрый ответ от сообщества</span>
+          </span>
+          <span class="lvk-btn-arrow">→</span>
+        </a>
+        <a class="lvk-btn lvk-btn-vk" href="https://vk.com/vkurseludi" target="_blank" rel="noopener">
+          <span class="lvk-btn-text">
+            <span class="lvk-btn-label">Сообщения ВКонтакте</span>
+            <span class="lvk-btn-meta">vk.com/vkurseludi</span>
+          </span>
+          <span class="lvk-btn-arrow">→</span>
+        </a>
+        <a class="lvk-btn" style="background:rgba(255,255,255,0.12);" href="mailto:vkurseludi@gmail.com?subject=%D0%9F%D1%80%D0%B5%D0%B4%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%B4%D0%BB%D1%8F%20%D0%9B%D1%8E%D0%B4%D0%B8%20%D0%B2%20%D0%BA%D1%83%D1%80%D1%81%D0%B5">
+          <span class="lvk-btn-text">
+            <span class="lvk-btn-label">Почта для партнёров</span>
+            <span class="lvk-btn-meta">vkurseludi@gmail.com</span>
+          </span>
+          <span class="lvk-btn-arrow">→</span>
+        </a>
+      </div>
+      <button type="button" class="lvk-modal-close" data-close-modal="lvk-collab-modal">Закрыть</button>
+    </div>
+  </div>
+
+  <div id="lvk-toast" class="lvk-toast" role="status" aria-live="polite"></div>
+
   <script>
     (function() {
+      function haptic() {
+        try { if (navigator.vibrate) navigator.vibrate(12); } catch (e) {}
+      }
+
+      var toastTimer = null;
+      function showToast(msg) {
+        var t = document.getElementById('lvk-toast');
+        if (!t) return;
+        t.textContent = msg;
+        t.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function() { t.classList.remove('show'); }, 2400);
+      }
+
+      // Рандомный вайб-слоган Челябинска
+      var slogans = [
+        'Главные события, локации и активный движ нашего города. Выбирай удобную площадку:',
+        'Живём в ритме Челябинска — присоединяйся к нашему движу:',
+        'Вся тусовка, встречи и крутые места Челябинска в одном месте:',
+        'Твой пропуск в самое активное комьюнити Челябинска:',
+        'Встречи, локации, люди — будь в курсе всего в Челябинске!'
+      ];
+      var sloganEl = document.getElementById('lvk-sub-slogan');
+      if (sloganEl) {
+        sloganEl.textContent = slogans[Math.floor(Math.random() * slogans.length)];
+      }
+
       var photos = [
-        'assets/lvk-1.jpg',
-        'assets/lvk-2.jpg',
-        'assets/lvk-3.jpg',
-        'assets/lvk-4.jpg',
-        'assets/lvk-5.jpg',
-        'assets/lvk-8.jpg',
-        'assets/lvk-9.jpg'
+        'assets/lvk-1.webp',
+        'assets/lvk-2.webp',
+        'assets/lvk-3.webp',
+        'assets/lvk-4.webp',
+        'assets/lvk-5.webp',
+        'assets/lvk-8.webp',
+        'assets/lvk-9.webp'
       ];
 
       var lastIdx = parseInt(localStorage.getItem('lvk_nfc_last_photo') || '-1', 10);
@@ -571,6 +898,116 @@
         dot.addEventListener('click', function() {
           goToSlide(i);
           restartTimer();
+
+      // Свайпы влево/вправо для смены фоновых фото
+      var touchX = 0;
+      var touchY = 0;
+      document.addEventListener('touchstart', function(e) {
+        if (!e.touches || !e.touches[0]) return;
+        touchX = e.touches[0].clientX;
+        touchY = e.touches[0].clientY;
+      }, { passive: true });
+      document.addEventListener('touchend', function(e) {
+        if (!e.changedTouches || !e.changedTouches[0]) return;
+        var dx = e.changedTouches[0].clientX - touchX;
+        var dy = e.changedTouches[0].clientY - touchY;
+        if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          haptic();
+          if (dx < 0) goToSlide((currentIdx + 1) % photos.length);
+          else goToSlide((currentIdx - 1 + photos.length) % photos.length);
+          restartTimer();
+        }
+      }, { passive: true });
+
+      // Режим «Чистое фото» (кнопка-глаз)
+      var eyeBtn = document.getElementById('lvk-eye-btn');
+      var eyeLabel = document.getElementById('lvk-eye-label');
+      if (eyeBtn) {
+        eyeBtn.addEventListener('click', function() {
+          haptic();
+          var isOnly = document.body.classList.toggle('photo-only');
+          if (eyeLabel) eyeLabel.textContent = isOnly ? 'Меню' : 'Фото';
+        });
+      }
+
+      // Кнопка «Поделиться»
+      var shareBtn = document.getElementById('lvk-share-btn');
+      if (shareBtn) {
+        shareBtn.addEventListener('click', function() {
+          haptic();
+          var shareData = {
+            title: 'Люди в курсе | Челябинск',
+            text: 'Все соцсети, чат мероприятий и движ Челябинска в одной ссылке:',
+            url: 'https://ludivk.github.io/'
+          };
+          if (navigator.share) {
+            navigator.share(shareData).catch(function() {});
+          } else if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText('https://ludivk.github.io/').then(function() {
+              showToast('Ссылка скопирована!');
+            }).catch(function() { showToast('ludivk.github.io'); });
+          } else {
+            showToast('ludivk.github.io');
+          }
+        });
+      }
+
+      // Модалки QR и Сотрудничества
+      function openModal(id) {
+        haptic();
+        var m = document.getElementById(id);
+        if (m) m.classList.add('open');
+      }
+      var qrBtn = document.getElementById('lvk-qr-btn');
+      if (qrBtn) qrBtn.addEventListener('click', function() { openModal('lvk-qr-modal'); });
+      var collabBtn = document.getElementById('lvk-collab-btn');
+      if (collabBtn) collabBtn.addEventListener('click', function() { openModal('lvk-collab-modal'); });
+
+      document.querySelectorAll('[data-close-modal]').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          haptic();
+          var m = document.getElementById(btn.getAttribute('data-close-modal'));
+          if (m) m.classList.remove('open');
+        });
+      });
+      document.querySelectorAll('.lvk-modal-backdrop').forEach(function(backdrop) {
+        backdrop.addEventListener('click', function(e) {
+          if (e.target === backdrop) backdrop.classList.remove('open');
+        });
+      });
+
+      // Сохранить контакт в телефонную книгу (.vcf)
+      var vcfBtn = document.getElementById('lvk-vcf-btn');
+      if (vcfBtn) {
+        vcfBtn.addEventListener('click', function() {
+          haptic();
+          var vcard = [
+            'BEGIN:VCARD',
+            'VERSION:3.0',
+            'FN:Люди в курсе | Челябинск',
+            'ORG:Люди в курсе',
+            'URL:https://ludivk.github.io/',
+            'EMAIL;TYPE=INTERNET:vkurseludi@gmail.com',
+            'NOTE:Telegram: https://t.me/ludivk | VK: https://vk.com/vkurseludi',
+            'END:VCARD'
+          ].join('\r\n');
+          var blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = 'ludi-v-kurse.vcf';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+          showToast('Контакт скачан (.vcf)');
+        });
+      }
+
+      // Виброотклик на всех соцсетях и точках
+      document.querySelectorAll('.lvk-btn, .lvk-dot').forEach(function(el) {
+        el.addEventListener('click', haptic);
+      });
         });
         dotsBox.appendChild(dot);
         dotEls.push(dot);
@@ -607,6 +1044,116 @@
       }
 
       restartTimer();
+
+      // Свайпы влево/вправо для смены фоновых фото
+      var touchX = 0;
+      var touchY = 0;
+      document.addEventListener('touchstart', function(e) {
+        if (!e.touches || !e.touches[0]) return;
+        touchX = e.touches[0].clientX;
+        touchY = e.touches[0].clientY;
+      }, { passive: true });
+      document.addEventListener('touchend', function(e) {
+        if (!e.changedTouches || !e.changedTouches[0]) return;
+        var dx = e.changedTouches[0].clientX - touchX;
+        var dy = e.changedTouches[0].clientY - touchY;
+        if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          haptic();
+          if (dx < 0) goToSlide((currentIdx + 1) % photos.length);
+          else goToSlide((currentIdx - 1 + photos.length) % photos.length);
+          restartTimer();
+        }
+      }, { passive: true });
+
+      // Режим «Чистое фото» (кнопка-глаз)
+      var eyeBtn = document.getElementById('lvk-eye-btn');
+      var eyeLabel = document.getElementById('lvk-eye-label');
+      if (eyeBtn) {
+        eyeBtn.addEventListener('click', function() {
+          haptic();
+          var isOnly = document.body.classList.toggle('photo-only');
+          if (eyeLabel) eyeLabel.textContent = isOnly ? 'Меню' : 'Фото';
+        });
+      }
+
+      // Кнопка «Поделиться»
+      var shareBtn = document.getElementById('lvk-share-btn');
+      if (shareBtn) {
+        shareBtn.addEventListener('click', function() {
+          haptic();
+          var shareData = {
+            title: 'Люди в курсе | Челябинск',
+            text: 'Все соцсети, чат мероприятий и движ Челябинска в одной ссылке:',
+            url: 'https://ludivk.github.io/'
+          };
+          if (navigator.share) {
+            navigator.share(shareData).catch(function() {});
+          } else if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText('https://ludivk.github.io/').then(function() {
+              showToast('Ссылка скопирована!');
+            }).catch(function() { showToast('ludivk.github.io'); });
+          } else {
+            showToast('ludivk.github.io');
+          }
+        });
+      }
+
+      // Модалки QR и Сотрудничества
+      function openModal(id) {
+        haptic();
+        var m = document.getElementById(id);
+        if (m) m.classList.add('open');
+      }
+      var qrBtn = document.getElementById('lvk-qr-btn');
+      if (qrBtn) qrBtn.addEventListener('click', function() { openModal('lvk-qr-modal'); });
+      var collabBtn = document.getElementById('lvk-collab-btn');
+      if (collabBtn) collabBtn.addEventListener('click', function() { openModal('lvk-collab-modal'); });
+
+      document.querySelectorAll('[data-close-modal]').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          haptic();
+          var m = document.getElementById(btn.getAttribute('data-close-modal'));
+          if (m) m.classList.remove('open');
+        });
+      });
+      document.querySelectorAll('.lvk-modal-backdrop').forEach(function(backdrop) {
+        backdrop.addEventListener('click', function(e) {
+          if (e.target === backdrop) backdrop.classList.remove('open');
+        });
+      });
+
+      // Сохранить контакт в телефонную книгу (.vcf)
+      var vcfBtn = document.getElementById('lvk-vcf-btn');
+      if (vcfBtn) {
+        vcfBtn.addEventListener('click', function() {
+          haptic();
+          var vcard = [
+            'BEGIN:VCARD',
+            'VERSION:3.0',
+            'FN:Люди в курсе | Челябинск',
+            'ORG:Люди в курсе',
+            'URL:https://ludivk.github.io/',
+            'EMAIL;TYPE=INTERNET:vkurseludi@gmail.com',
+            'NOTE:Telegram: https://t.me/ludivk | VK: https://vk.com/vkurseludi',
+            'END:VCARD'
+          ].join('\r\n');
+          var blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement('a');
+          a.href = url;
+          a.download = 'ludi-v-kurse.vcf';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
+          showToast('Контакт скачан (.vcf)');
+        });
+      }
+
+      // Виброотклик на всех соцсетях и точках
+      document.querySelectorAll('.lvk-btn, .lvk-dot').forEach(function(el) {
+        el.addEventListener('click', haptic);
+      });
 
       /* ---- Счётчики уникальных пользователей и переходов в соцсети ---- */
       var NS = 'ludivk-chel-nfc';
