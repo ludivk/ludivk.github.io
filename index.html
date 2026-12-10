@@ -630,6 +630,65 @@
       height: 196px;
       display: block;
     }
+
+    /* Блок организаторов в модалке связи */
+    .lvk-org-block {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      text-align: left;
+    }
+    .lvk-org-heading {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #94a3b8;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+    .lvk-org-person {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      margin-bottom: 8px;
+    }
+    .lvk-org-name {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #f8fafc;
+      line-height: 1.25;
+    }
+    .lvk-org-role {
+      font-size: 10.5px;
+      color: #94a3b8;
+    }
+    .lvk-org-pills {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .lvk-org-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5px 9px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #ffffff;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .lvk-org-pill.tg { background: rgba(14, 165, 233, 0.85); }
+    .lvk-org-pill.ig { background: linear-gradient(135deg, rgba(225, 48, 108, 0.85), rgba(131, 58, 180, 0.85)); }
+    .lvk-org-pill.vk { background: rgba(37, 99, 235, 0.85); }
+
     .lvk-modal-close {
       width: 100%;
       padding: 10px;
@@ -822,6 +881,31 @@
           <span class="lvk-btn-arrow">→</span>
         </a>
       </div>
+
+      <div class="lvk-org-block">
+        <div class="lvk-org-heading">Организаторы</div>
+        <div class="lvk-org-person">
+          <div>
+            <div class="lvk-org-name">Гоша Сериченко</div>
+            <div class="lvk-org-role">@gasharik</div>
+          </div>
+          <div class="lvk-org-pills">
+            <a class="lvk-org-pill tg" href="https://t.me/gasharik" target="_blank" rel="noopener">TG</a>
+            <a class="lvk-org-pill ig" href="https://www.instagram.com/gasharik/" target="_blank" rel="noopener">IG</a>
+          </div>
+        </div>
+        <div class="lvk-org-person" style="margin-bottom:0;">
+          <div>
+            <div class="lvk-org-name">Саша Ашмарин</div>
+            <div class="lvk-org-role">@ashmarin_alexandr</div>
+          </div>
+          <div class="lvk-org-pills">
+            <a class="lvk-org-pill ig" href="https://www.instagram.com/ashmarin_alexandr/" target="_blank" rel="noopener">IG</a>
+            <a class="lvk-org-pill vk" href="https://vk.com/ashmarin_alexandr" target="_blank" rel="noopener">VK</a>
+          </div>
+        </div>
+      </div>
+
       <button type="button" class="lvk-modal-close" data-close-modal="lvk-collab-modal">Закрыть</button>
     </div>
   </div>
